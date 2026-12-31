@@ -4,15 +4,19 @@ package ale.flx.modding;
 #if (ALE_HS_MODULES == 'true')
 import ale.hscript.module.Module;
 #end
+
+import ale.hscript.Config;
 #end
 
 class AleModding
 {
-    #if (ale_hscript && ALE_HS_MODULES == 'true')
-    public static function scriptableInstance(cls:Class<Dynamic>, ?args:Array<Dynamic>):Dynamic
+    public function new() {}
+
+    public function instance(cls:Class<Dynamic>, ?args:Array<Dynamic>):Dynamic
     {
         args ??= [];
 
+        #if (ale_hscript && ALE_HS_MODULES == 'true')
         final res = try
         {
             Module.createInstance(Type.getClassName(cls), args);
@@ -21,6 +25,8 @@ class AleModding
         }
 
         return res ?? Type.createInstance(cls, args);
+        #else
+        return Type.createInstance(cls, args);
+        #end
     }
-    #end
 }

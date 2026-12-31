@@ -1,12 +1,17 @@
 package;
 
+import ale.flx.display.AleSprite;
+import ale.flx.display.AleVideo;
+
+import ale.flx.sound.AleSound;
+
 import ale.flx.system.config.AleMain;
 
 class Main extends AleMain
 {
     override function preInit()
     {
-        initialState = () -> scriptableInstance(State, ['ola']);
+        initialState = () -> AleG.modding.instance(State);
 
         super.preInit();
     }

@@ -1,3 +1,3 @@
 #if !macro
-import ale.flx.modding.AleModding.scriptableInstance;
+import ale.flx.AleG;
 #end

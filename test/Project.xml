@@ -6,6 +6,8 @@
     
 	<haxedef name='no-deprecation-warnings'/>
 
+	<assets path="assets"/>
+
     <haxelib name="ale-hscript"/>
     <haxelib name="ale-flixel"/>
 

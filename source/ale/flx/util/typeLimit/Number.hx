@@ -1,14 +1,14 @@
-package ale.flx.math;
+package ale.flx.util.typeLimit;
 
 @:publicFields
-abstract AleNumber(Float) from Float to Float
+abstract Number(Float) from Float to Float
 {
     inline function new(val:Float)
         this = val;
 
     @:from
-    static inline function fromInt(val:Int):AleNumber
-        return new AleNumber(val);
+    static inline function fromInt(val:Int):Number
+        return new Number(val);
 
     @:to
     inline function toInt():Int

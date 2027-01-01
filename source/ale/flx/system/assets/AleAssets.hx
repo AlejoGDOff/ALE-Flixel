@@ -1,6 +1,5 @@
 package ale.flx.system.assets;
 
-import ale.flx.debug.AleLogs.AleLogsType;
 import ale.flx.AleG;
 
 import flixel.graphics.FlxGraphic;
@@ -12,6 +11,11 @@ import openfl.utils.Assets;
 import openfl.media.Sound;
 
 import lime.utils.Bytes;
+
+#if sys
+import sys.FileSystem;
+import sys.FileStat;
+#end
 
 #if cpp
 import cpp.vm.Gc;
@@ -149,19 +153,70 @@ class AleAssets
         #end
     }
 
-    public function getPath(path:String):String
+    public function getPath(path:String):Null<String>
         return library.getPath(path);
     
     public function exists(path:String):Bool
         return library.exists(path, null);
 
-    public function getContent(path:String):String
+    public function getContent(path:String):Null<String>
         return library.getText(path);
 
-    public function getBytes(path:String):Bytes
+    public function getBytes(path:String):Null<Bytes>
         return library.getBytes(path);
 
-    public function get(file:String, type:String, persist:Bool = false, missingPrint:Bool = true, ?args:Array<Dynamic>, ?cache:Bool = true):Dynamic
+    public function isDirectory(path:String):Bool
+    {
+        #if sys
+        final fullPath:String = getPath(path);
+
+        return fullPath == null ? false : FileSystem.isDirectory(fullPath);
+        #else
+        return false;
+        #end
+    }
+
+    public function readDirectory(path:String, ?recursive:Bool = false):Array<String>
+    {
+        var result:Array<String> = [];
+
+        #if sys
+        for (folder in library.roots)
+        {
+            var finalPath:String = folder + '/' + path;
+
+            if (FileSystem.exists(finalPath) && FileSystem.isDirectory(finalPath))
+            {
+                result = result.concat(AleFile.readDirectory(finalPath));
+
+                if (!recursive && result.length > 0)
+                    break;
+            }
+        }
+        
+        result.sort((a, b) -> return Reflect.compare(a, b));
+        #end
+
+        return result;
+    }
+
+    public function stat(path:String, ?missingPrint:Bool = true):Null< #if sys FileStat #else Dynamic #end >
+    {
+        #if sys
+        if (exists(path))
+            return FileSystem.stat(getPath(path));
+
+        if (missingPrint)
+            AleG.logs.print(path, MISSING_FILE);
+        #end
+
+        return null;
+    }
+
+    public function time(path:String, ?missingPrint:Bool):Null<Float>
+        return stat(path, missingPrint)?.mtime?.getTime();
+
+    public function get(file:String, type:String, persist:Bool = false, missingPrint:Bool = true, ?args:Array<Dynamic>, ?cache:Bool = true):Null<Dynamic>
     {
         final data = config[type];
 
@@ -192,25 +247,25 @@ class AleAssets
         return res;
     }
 
-    public function image(path:String, ?persist:Bool, ?missingPrint:Bool):FlxGraphic
+    public function image(path:String, ?persist:Bool, ?missingPrint:Bool):Null<FlxGraphic>
         return get(path, IMAGE, persist, missingPrint);
 
-    public function audio(path:String, ?persist:Bool, ?missingPrint:Bool):Sound
+    public function audio(path:String, ?persist:Bool, ?missingPrint:Bool):Null<Sound>
         return get(path, AUDIO, persist, missingPrint);
 
-    public function streamedAudio(path:String, ?persist:Bool, ?missingPrint:Bool):Sound
+    public function streamedAudio(path:String, ?persist:Bool, ?missingPrint:Bool):Null<Sound>
         return get(path, STREAMED_AUDIO, persist, missingPrint);
 
-    public function sound(path:String, ?persist:Bool, ?missingPrint:Bool):Sound
+    public function sound(path:String, ?persist:Bool, ?missingPrint:Bool):Null<Sound>
         return audio('sounds/' + path, persist, missingPrint);
 
-    public function music(path:String, ?persist:Bool, ?missingPrint:Bool):Sound
+    public function music(path:String, ?persist:Bool, ?missingPrint:Bool):Null<Sound>
         return streamedAudio('music/' + path, persist, missingPrint);
 
-    public function font(path:String, ?persist:Bool, ?missingPrint:Bool):String
+    public function font(path:String, ?persist:Bool, ?missingPrint:Bool):Null<String>
         return get(path, FONT, persist, missingPrint);
 
-    public function video(path:String, ?persist:Bool, ?missingPrint:Bool):String
+    public function video(path:String, ?persist:Bool, ?missingPrint:Bool):Null<String>
         return get(path, VIDEO, persist, missingPrint);
 }
 

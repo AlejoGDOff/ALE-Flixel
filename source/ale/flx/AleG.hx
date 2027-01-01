@@ -3,11 +3,10 @@ package ale.flx;
 import ale.flx.system.assets.AleMusicAsset;
 import ale.flx.system.assets.AleAssets;
 import ale.flx.system.config.AleMain;
+import ale.flx.system.debug.AleLogs;
 import ale.flx.system.AleGame;
 
 import ale.flx.modding.AleModding;
-
-import ale.flx.debug.AleLogs;
 
 import flixel.util.typeLimit.NextState;
 import flixel.sound.FlxSoundGroup;

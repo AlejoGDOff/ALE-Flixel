@@ -3,6 +3,10 @@
 	<source path="source"/>
 
 	<haxeflag name="-dce" value="no"/>
+
+	<haxedef name="ALE_HS_EXTEND_NATIVE_CLASSES" value="false"/>
+	<haxedef name="ALE_HS_NATIVE_ABSTRACTS" value="false"/>
+	<haxedef name="ALE_HS_NATIVE_ENUMS" value="false"/>
     
 	<haxedef name='no-deprecation-warnings'/>
 

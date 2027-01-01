@@ -1,4 +1,4 @@
-package ale.flx.debug;
+package ale.flx.system.debug;
 
 import openfl.events.UncaughtErrorEvent;
 import openfl.Lib;

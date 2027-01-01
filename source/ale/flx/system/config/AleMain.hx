@@ -4,8 +4,8 @@ import openfl.events.UncaughtErrorEvent;
 import openfl.display.Sprite;
 import openfl.Lib;
 
+import ale.flx.system.debug.AleCrashHandler;
 import ale.flx.system.config.AleMainState;
-import ale.flx.debug.AleCrashHandler;
 import ale.flx.util.typeLimit.Number;
 import ale.flx.util.AleAppUtil;
 import ale.flx.AleState;

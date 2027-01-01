@@ -1,11 +1,13 @@
-package ale.flx.debug;
+package ale.flx.system.debug;
 
 import ale.flx.util.AleColorUtil.colorToAnsi;
+import ale.flx.system.AleSys;
 
+import flixel.util.typeLimit.OneOfTwo;
 import flixel.util.FlxColor;
 import flixel.FlxG;
 
-import ale.flx.system.AleSys;
+import haxe.PosInfos;
 
 class AleLogs
 {
@@ -39,18 +41,14 @@ class AleLogs
             }
         ];
 
-    public function print(msg:Dynamic, ?type:String = TRACE):String
+    public function print(text:Dynamic, ?type:AleLogsType = TRACE, ?pos:PosInfos)
     {
         final data:AleLogsConfig = config[type] ?? config[TRACE];
 
-        final result:String = colorToAnsi(data.title, data.color) + colorToAnsi(' | ', FlxColor.GRAY) + msg;
-
-        AleSys.print(result);
-
-        return result;
+        AleSys.print(colorToAnsi(data.title, data.color) + colorToAnsi(' | ' + Date.now().toString().split(' ')[1] + ' | ', 0xFF505050) + (pos == null ? '' : colorToAnsi(pos.fileName + ':' + pos.lineNumber + ': ', 0xFF888888)) + text);
     }
 
-    public function popUp(title:String, message:String, ?type:String)
+    public function popUp(title:String, message:String, ?type:AleLogsType)
     {
         print(title + ' | ' + message, type);
 

@@ -4,14 +4,13 @@ import ale.flx.util.AleColorUtil.colorToAnsi;
 import ale.flx.system.AleSys;
 
 import flixel.util.typeLimit.OneOfTwo;
-import flixel.util.FlxColor;
 import flixel.FlxG;
 
 import haxe.PosInfos;
 
 class AleLogs
 {
-    var config:Map<String, AleLogsConfig>;
+    var config:Map<AleLogsType, AleLogsConfig>;
 
     public function new()
         config = [
@@ -43,7 +42,7 @@ class AleLogs
 
     public function print(text:Dynamic, ?type:AleLogsType = TRACE, ?pos:PosInfos)
     {
-        final data:AleLogsConfig = config[type] ?? config[TRACE];
+        final data:AleLogsConfig = config[type] ?? config[AleLogsType.TRACE];
 
         AleSys.print(colorToAnsi(data.title, data.color) + colorToAnsi(' | ' + Date.now().toString().split(' ')[1] + ' | ', 0xFF505050) + (pos == null ? '' : colorToAnsi(pos.fileName + ':' + pos.lineNumber + ': ', 0xFF888888)) + text);
     }
@@ -54,19 +53,4 @@ class AleLogs
 
         FlxG.stage.window.alert(message, title);
     }
-}
-
-typedef AleLogsConfig = {
-    ?title:String,
-    ?color:FlxColor
-}
-
-enum abstract AleLogsType(String) from String to String
-{
-    var TRACE = 'trace';
-    var ERROR = 'error';
-    var WARNING = 'warning';
-    var MISSING_FILE = 'missing_file';
-    var MISSING_FOLDER = 'missing_folder';
-    var DEPRECATED = 'deprecated';
 }

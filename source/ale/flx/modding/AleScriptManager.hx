@@ -107,10 +107,3 @@ class AleScriptManager
                     cb(script)
         ];
 }
-
-
-enum abstract AleCallbackType(String) from String to String
-{
-    var ON = 'on';
-    var POST = 'post';
-}

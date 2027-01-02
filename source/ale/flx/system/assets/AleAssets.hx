@@ -107,14 +107,14 @@ class AleAssets
 
     public var config(default, null):Map<String, AleAssetsConfig<Dynamic>>;
     
-    function addType<T>(id:String, data:AleAssetsConfig<T>):AleAssetsConfig<T>
+    function addType<T>(type:AleAssetType, data:AleAssetsConfig<T>):AleAssetsConfig<T>
     {
         data.suffix ??= '';
         data.prefix ??= '';
         data.check ??= true;
         data.cache ??= [];
 
-        config[id] = data;
+        config[type] = data;
 
         return data;
     }
@@ -216,7 +216,7 @@ class AleAssets
     public function time(path:String, ?missingPrint:Bool):Null<Float>
         return stat(path, missingPrint)?.mtime?.getTime();
 
-    public function get(file:String, type:String, persist:Bool = false, missingPrint:Bool = true, ?args:Array<Dynamic>, ?cache:Bool = true):Null<Dynamic>
+    public function get(file:String, type:AleAssetType, persist:Bool = false, missingPrint:Bool = true, ?args:Array<Dynamic>, ?cache:Bool = true):Null<Dynamic>
     {
         final data = config[type];
 
@@ -267,29 +267,4 @@ class AleAssets
 
     public function video(path:String, ?persist:Bool, ?missingPrint:Bool):Null<String>
         return get(path, VIDEO, persist, missingPrint);
-}
-
-
-typedef AleAssetsConfig<T> = {
-    ?suffix:String,
-    ?prefix:String,
-    ?check:Bool,
-    ?cache:Map<String, AleAssetsCache<T>>,
-    ?forceCleaning:Bool,
-    get:String -> Null<Array<Dynamic>> -> T
-}
-
-typedef AleAssetsCache<T> = {
-    content:T,
-    ?persist:Bool
-}
-
-
-enum abstract AleAssetType(String) from String to String
-{
-    var IMAGE = 'image';
-    var FONT = 'font';
-    var AUDIO = 'audio';
-    var STREAMED_AUDIO = 'streamedAudio';
-    var VIDEO = 'video';
 }
